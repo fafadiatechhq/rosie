@@ -35,7 +35,11 @@ Prerequisites:
     cd <repo-name>
     ```
 
-2.  Create environment file `cp example.env .env.`
+2.  Create environment file:
+
+    ``` sh
+    cp backend/rosie/example.env backend/rosie/.env
+    ```
 
 3.  Build Docker images `docker compose build.`
 
@@ -43,7 +47,9 @@ Prerequisites:
 
 5.  Check running containers `docker compose ps`
 
-The application should now be running.
+You should see **rosie-backend**, **rosie-frontend**, **rosie-docs**, and **rosie-db**.
+
+The application should now be running (see [Access the Application](#access-the-application)). Docs live-reloads on save.
 
 To stop `docker compose down.`
 
@@ -126,7 +132,7 @@ cp example.env .env
 From project root:
 
 ``` bash
-code.
+code .
 ```
 
 ### 2. Reopen in Dev Container
@@ -146,15 +152,22 @@ To check running containers:
 docker ps
 ```
 
-You should see: - Backend (Django) - Frontend - Docs - PostgreSQL
+You should see: - Backend (Django / `rosie-backend`) - Frontend (`rosie-frontend`) - Docs (`rosie-docs`) - PostgreSQL (`rosie-db`)
+
+Ports **8000**, **3000**, and **3001** are forwarded by the Dev Container.
 
 ## Access the Application
 
-  Service    URL
-  ---------- -----------------------
-  Backend    http://localhost:8000
-  Frontend   http://localhost:3000
-  Docs       http://localhost:3001
+| Service | URL | Notes |
+|---|---|---|
+| Backend | http://localhost:8000 | Django API and admin |
+| Frontend | http://localhost:3000 | Next.js app; Docs links go to :3001 |
+| Docs | http://localhost:3001 | Docusaurus; live-reloads on save |
+| PostgreSQL | localhost:5432 | Database |
+
+Edit MDX under `docs/rosie/docs/` and refresh http://localhost:3001 — no image rebuild.
+
+The app uses `NEXT_PUBLIC_DOCS_URL` (default `http://localhost:3001`). Docs Log In / Get Started use `APP_URL` (default `http://localhost:3000`).
 
 ## Django Admin Credentials
 
@@ -169,7 +182,8 @@ Use these credentials to log in.
 
 ## Notes
 
--   Containers start automatically via Dev Container setup
+-   Containers start automatically via Dev Container setup (`docker-compose.dev.yml`)
+-   Option 1 uses `docker-compose.yml`; both include the docs service with live reload
 -   No need to manually run migrations or create superuser
 -   Everything is handled via Docker + entrypoint script
 -   Docs live-reloads on save at http://localhost:3001 (no image rebuild)
